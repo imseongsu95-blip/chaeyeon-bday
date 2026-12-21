@@ -1,817 +1,592 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>내가 사랑하는 여자친구의 생일을 축하합니다 💛</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: 손글씨 감성 & 깔끔한 본문 폰트 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이채연의 생일을 축하합니다 💛</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg: #fffaf0;
+      --cream: #fffdf8;
+      --yellow: #ffd95a;
+      --yellow-deep: #f5b700;
+      --pink: #ff8fa3;
+      --ink: #3a3228;
+      --muted: #7c6f60;
+      --card-shadow: 0 14px 32px rgba(58, 50, 40, 0.12);
+    }
 
-    <style>
-        /* 전체 폰트 및 배경 종이 질감 설정 */
-        :root {
-            --bg-cream: #fdfbf7;
-            --pastel-yellow: #fef08a;
-            --butter-yellow: #fde047;
-            --pastel-pink: #fbcfe8;
-            --soft-coral: #fda4af;
-            --text-dark: #4a403a;
-        }
+    * { box-sizing: border-box; }
 
-        body {
-            font-family: 'Gowun Dodum', sans-serif;
-            background-color: var(--bg-cream);
-            background-image: 
-                radial-gradient(#e5e0d5 1px, transparent 1px),
-                radial-gradient(#f3ead8 1px, transparent 1px);
-            background-size: 24px 24px;
-            background-position: 0 0, 12px 12px;
-            color: var(--text-dark);
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
+    body {
+      margin: 0;
+      padding: 28px 16px 64px;
+      background-color: var(--bg);
+      background-image: radial-gradient(#f3e5c3 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: 'Noto Sans KR', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
 
-        .font-hand {
-            font-family: 'Gaegu', cursive;
-        }
+    .bgm-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      background: #fff;
+      border: 2px solid var(--yellow);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+    .bgm-btn:hover { transform: scale(1.05); }
 
-        .font-pen {
-            font-family: 'Nanum Pen Script', cursive;
-        }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
 
-        /* 반짝이는 배경 별/도트 애니메이션 */
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.3; transform: scale(0.8); }
-            50% { opacity: 1; transform: scale(1.2); }
-        }
-        .twinkle {
-            animation: twinkle 3s infinite ease-in-out;
-        }
+    header {
+      text-align: center;
+      margin-top: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      font-family: 'Gaegu', cursive;
+      font-size: 28px;
+      line-height: 1.3;
+      margin: 0;
+      word-break: keep-all;
+    }
 
-        /* 폴라로이드 카드 스타일 */
-        .polaroid-card {
-            background: #ffffff;
-            padding: 16px 16px 48px 16px;
-            box-shadow: 
-                0 10px 25px -5px rgba(74, 64, 58, 0.12),
-                0 8px 10px -6px rgba(74, 64, 58, 0.08);
-            border-radius: 6px;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
-            position: relative;
-        }
+    /* 폴라로이드 */
+    .polaroid-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      transform: rotate(-1.5deg);
+      transition: transform 0.3s ease;
+    }
+    .polaroid-wrap:hover { transform: rotate(0deg) scale(1.02); }
+    .tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 96px;
+      height: 26px;
+      background: rgba(255, 217, 90, 0.72);
+      border-radius: 2px;
+      z-index: 2;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+    .polaroid {
+      background: #fff;
+      padding: 14px 14px 26px;
+      border-radius: 6px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+    }
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      background: #f5efe6;
+    }
+    .caption {
+      font-family: 'Gaegu', cursive;
+      font-size: 22px;
+      margin-top: 14px;
+      color: var(--ink);
+    }
 
-        .polaroid-card:hover {
-            transform: rotate(0deg) scale(1.02) !important;
-            box-shadow: 0 20px 35px -5px rgba(74, 64, 58, 0.16);
-        }
+    /* 메인 축하 버튼 */
+    .main-btn {
+      width: 100%;
+      max-width: 280px;
+      padding: 16px 24px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffd95a, #ffbe3b);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(245, 183, 0, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .main-btn:hover { transform: translateY(-2px); }
+    .main-btn:active { transform: translateY(1px); }
 
-        /* 마스킹 테이프 장식 */
-        .masking-tape {
-            position: absolute;
-            width: 110px;
-            height: 30px;
-            background: rgba(254, 240, 138, 0.78);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-            backdrop-filter: blur(2px);
-            z-index: 10;
-            border-left: 2px dashed rgba(255,255,255,0.6);
-            border-right: 2px dashed rgba(255,255,255,0.6);
-        }
-        .tape-pink {
-            background: rgba(251, 207, 232, 0.78);
-        }
-        .tape-coral {
-            background: rgba(253, 164, 175, 0.65);
-        }
+    /* 공통 섹션 카드 */
+    .section-card {
+      width: 100%;
+      background: var(--cream);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 8px 24px rgba(58, 50, 40, 0.08);
+      border: 1px solid #f0e6d2;
+      text-align: center;
+    }
+    .section-title {
+      font-family: 'Gaegu', cursive;
+      font-size: 24px;
+      margin: 0 0 6px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
 
-        /* 메인 CTA 버튼 반짝임 & 젤리 효과 */
-        @keyframes softPulse {
-            0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(253, 164, 175, 0.45); }
-            50% { transform: scale(1.04); box-shadow: 0 12px 26px rgba(253, 224, 71, 0.55); }
-        }
-        .btn-birthday {
-            animation: softPulse 2.4s infinite ease-in-out;
-            transition: all 0.2s ease;
-        }
-        .btn-birthday:active {
-            transform: scale(0.95) !important;
-        }
+    /* 촛불 끄기 */
+    .cake-area {
+      font-size: 64px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+    .cake-area:hover { transform: scale(1.08); }
+    .candle-msg {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      min-height: 22px;
+    }
 
-        /* 케이크 & 촛불 CSS 일러스트 */
-        .flame {
-            width: 14px;
-            height: 22px;
-            background: radial-gradient(ellipse at bottom, #fff7ed 10%, #fde047 50%, #f97316 90%);
-            border-radius: 50% 50% 35% 35%;
-            box-shadow: 0 0 12px #fde047, 0 0 24px #fb923c;
-            transform-origin: center bottom;
-            animation: flicker 0.9s infinite alternate ease-in-out;
-            transition: opacity 0.4s ease, transform 0.4s ease;
-        }
-        @keyframes flicker {
-            0% { transform: scale(1) rotate(-3deg); }
-            100% { transform: scale(1.08, 0.95) rotate(3deg); }
-        }
-        .flame.out {
-            opacity: 0;
-            transform: scale(0.2);
-            pointer-events: none;
-        }
+    /* 쿠폰 뽑기 */
+    .coupon-status {
+      display: inline-block;
+      background: #fff3c4;
+      color: #8a6400;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .coupon-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--pink);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .coupon-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .coupon-btn:disabled {
+      background: #cfc6bc;
+      cursor: not-allowed;
+    }
+    .coupon-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+    .coupon-item {
+      background: #fff;
+      border: 2px dashed var(--yellow-deep);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: popIn 0.3s ease;
+    }
+    .coupon-num {
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .coupon-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .coupon-empty {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      padding: 12px 0 4px;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
 
-        .smoke {
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            width: 8px;
-            height: 8px;
-            background: rgba(160, 160, 160, 0.5);
-            border-radius: 50%;
-            opacity: 0;
-            pointer-events: none;
-        }
-        .smoke.rising {
-            animation: riseSmoke 1.6s ease-out forwards;
-        }
-        @keyframes riseSmoke {
-            0% { opacity: 0.7; transform: translate(-50%, 0) scale(1); }
-            100% { opacity: 0; transform: translate(-30%, -45px) scale(3.5); }
-        }
+    /* 너를 좋아하는 이유 3가지 (플립 포스트잇) */
+    .reason-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .flip-card {
+      perspective: 1000px;
+      height: 92px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+    .flip-front {
+      background: #fff6d1;
+      border: 1.5px solid #f5df96;
+      font-family: 'Gaegu', cursive;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .flip-back {
+      background: #fff;
+      border: 1.5px solid var(--pink);
+      transform: rotateY(180deg);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+      word-break: keep-all;
+    }
 
-        /* 포스트잇 카드 3D 플립 */
-        .flip-card {
-            perspective: 1000px;
-            height: 150px;
-            cursor: pointer;
-        }
-        .flip-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-            transform-style: preserve-3d;
-        }
-        .flip-card.flipped .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-        .flip-card-front, .flip-card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            border-radius: 14px;
-            box-shadow: 0 6px 14px rgba(74, 64, 58, 0.08);
-        }
-        .flip-card-back {
-            transform: rotateY(180deg);
-        }
-
-        /* 컨페티 캔버스 */
-        #confettiCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 60;
-        }
-
-        /* 모달 등장 애니메이션 */
-        @keyframes popIn {
-            0% { opacity: 0; transform: scale(0.8) translateY(20px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .modal-pop {
-            animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
-
-        /* 떠다니는 하트 애니메이션 */
-        @keyframes floatUpHeart {
-            0% { opacity: 1; transform: translateY(0) scale(0.8) rotate(0deg); }
-            100% { opacity: 0; transform: translateY(-160px) scale(1.4) rotate(25deg); }
-        }
-        .floating-heart {
-            position: fixed;
-            pointer-events: none;
-            z-index: 70;
-            animation: floatUpHeart 2.2s ease-out forwards;
-        }
-
-        /* 쿠폰 등장 효과 */
-        @keyframes ticketSlide {
-            0% { opacity: 0; transform: translateY(-12px) scale(0.95); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .ticket-appear {
-            animation: ticketSlide 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-    </style>
+    /* 팝업 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 50, 40, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fffdf8;
+      border-radius: 20px;
+      padding: 28px 22px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: popIn 0.25s ease;
+    }
+    .modal h2 {
+      font-family: 'Gaegu', cursive;
+      font-size: 30px;
+      margin: 0 0 12px;
+    }
+    .modal p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink);
+      margin: 0 0 20px;
+      word-break: keep-all;
+    }
+    .close-btn {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
 </head>
-<body class="min-h-screen relative selection:bg-yellow-200 selection:text-amber-900">
+<body>
+  <button class="bgm-btn" id="bgmBtn">🎵 오르골 ON</button>
 
-    <!-- 컨페티 폭죽 캔버스 -->
-    <canvas id="confettiCanvas"></canvas>
+  <div class="container">
+    <header>
+      <span class="badge">HAPPY BIRTHDAY 💛</span>
+      <h1>내가 사랑하는 여자친구의<br />생일을 축하합니다.</h1>
+    </header>
 
-    <!-- 우측 상단 배경음악(오르골) On/Off 토글 버튼 -->
-    <div class="fixed top-4 right-4 z-40">
-        <button id="bgmToggle" aria-label="배경음악 켜기/끄기"
-            class="flex items-center gap-2 bg-white/90 backdrop-blur-sm border-2 border-yellow-200 shadow-md px-3.5 py-2 rounded-full text-sm font-hand text-amber-800 hover:bg-yellow-50 transition active:scale-95">
-            <span id="bgmIcon" class="text-base">🎵</span>
-            <span id="bgmLabel" class="font-bold">오르골 OFF</span>
-        </button>
+    <div class="polaroid-wrap">
+      <div class="tape"></div>
+      <div class="polaroid">
+        <img src="사진3.jpg" alt="채연 생일 사진" />
+        <div class="caption">우리의 소중한 순간 💛</div>
+      </div>
     </div>
 
-    <!-- 배경 장식 반짝이 -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <span class="twinkle absolute top-14 left-6 text-yellow-400 text-2xl" style="animation-delay: 0s;">✦</span>
-        <span class="twinkle absolute top-32 right-10 text-pink-300 text-xl" style="animation-delay: 0.8s;">💛</span>
-        <span class="twinkle absolute top-1/3 left-4 text-amber-300 text-lg" style="animation-delay: 1.5s;">✨</span>
-        <span class="twinkle absolute top-1/2 right-5 text-rose-300 text-2xl" style="animation-delay: 0.4s;">✦</span>
-        <span class="twinkle absolute bottom-24 left-8 text-yellow-300 text-xl" style="animation-delay: 1.2s;">🌸</span>
-        <span class="twinkle absolute bottom-16 right-12 text-amber-400 text-2xl" style="animation-delay: 2s;">✦</span>
-    </div>
+    <button class="main-btn" id="celebrateBtn">클릭해주세요!!</button>
 
-    <!-- 메인 컨테이너 -->
-    <main class="relative z-10 max-w-md mx-auto px-5 pt-16 pb-20 flex flex-col items-center">
+    <!-- 촛불 끄기 -->
+    <section class="section-card">
+      <h2 class="section-title">소원 빌고 촛불 끄기</h2>
+      <p class="section-sub">케이크를 톡 눌러서 촛불을 꺼줘!</p>
+      <div class="cake-area" id="cakeBtn" title="클릭해서 촛불 끄기">🎂</div>
+      <div class="candle-msg" id="candleMsg">후~ 불어보자 🕯️</div>
+    </section>
 
-        <!-- 상단 귀여운 배지 -->
-        <div class="inline-flex items-center gap-1.5 bg-yellow-100 border border-yellow-300 text-amber-800 px-4 py-1.5 rounded-full text-sm font-hand font-bold shadow-sm mb-4 -rotate-1">
-            <span>🎂</span>
-            <span>SPECIAL BIRTHDAY EVENT</span>
-            <span>✨</span>
+    <!-- 10종 중 3회 랜덤 쿠폰 뽑기 -->
+    <section class="section-card">
+      <h2 class="section-title">랜덤 생일 쿠폰 뽑기 🎟️</h2>
+      <p class="section-sub">10개 중에 딱 3개만 뽑을 수 있어! (자동 저장됨)</p>
+      <div class="coupon-status" id="couponStatus">남은 기회: 3 / 3</div>
+      <button class="coupon-btn" id="drawCouponBtn">쿠폰 뽑기! 🎲</button>
+      <div class="coupon-list" id="couponList">
+        <div class="coupon-empty">아직 뽑은 쿠폰이 없어! 버튼 눌러봐 :)</div>
+      </div>
+    </section>
+
+    <!-- 너를 좋아하는 이유 3가지 -->
+    <section class="section-card">
+      <h2 class="section-title">너를 좋아하는 이유 3가지</h2>
+      <p class="section-sub">카드를 한 장씩 눌러서 뒤집어 봐 ✨</p>
+      <div class="reason-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">01. 눌러서 확인 💌</div>
+            <div class="flip-back">별거 아닌 일에도 같이 웃고 공감해 줘서, 만날 때마다 텐션이 자연스럽게 올라가는 거</div>
+          </div>
         </div>
-
-        <!-- 1. 메인 제목 -->
-        <h1 class="font-hand text-3xl sm:text-4xl font-bold text-center leading-snug text-stone-800 mb-3 tracking-wide">
-            내가 사랑하는 여자친구의<br>
-            <span class="relative inline-block mt-1">
-                <span class="relative z-10 text-rose-500">생일을 축하합니다.</span>
-                <span class="absolute bottom-1 left-0 w-full h-3 bg-yellow-200/80 -z-0 rounded-full"></span>
-            </span>
-        </h1>
-        <p class="text-sm text-stone-500 text-center mb-8 font-medium">
-            오늘 하루 세상에서 제일 빛나는 주인공을 위해 준비했어 💛
-        </p>
-
-        <!-- 2. 폴라로이드 사진 섹션 (향후 사진 추가가 쉬운 슬라이드 구조) -->
-        <section class="w-full flex flex-col items-center mb-10">
-            <div class="relative w-full max-w-[320px]">
-                <!-- 마스킹 테이프 장식 -->
-                <div class="masking-tape -top-4 left-1/2 -translate-x-1/2 -rotate-2"></div>
-
-                <!-- 폴라로이드 프레임 -->
-                <div id="polaroidCard" class="polaroid-card -rotate-2">
-                    <div class="relative w-full aspect-[4/5] bg-stone-100 overflow-hidden rounded-sm border border-stone-100">
-                        <img id="photoImg" src="사진3.jpg" alt="야경이 보이는 창가에서 노란 꽃다발을 들고 있는 소중한 사진"
-                            class="w-full h-full object-cover object-center transition-opacity duration-300"
-                            onerror="this.src='https://placehold.co/600x750/fef08a/78350f?text=Happy+Birthday+%F0%9F%92%9B';">
-                        
-                        <!-- 사진 위 귀여운 스티커 배지 -->
-                        <div class="absolute bottom-3 right-3 bg-white/85 backdrop-blur-xs px-2.5 py-1 rounded-full text-xs font-hand font-bold text-amber-700 shadow-sm rotate-3">
-                            꽃보다 예쁜 너 🌼
-                        </div>
-                    </div>
-
-                    <!-- 하단 여백 손글씨 캡션 -->
-                    <div class="mt-5 text-center">
-                        <p id="photoCaption" class="font-pen text-3xl text-stone-700 leading-none">
-                            우리의 소중한 순간 💛
-                        </p>
-                        <p id="photoSub" class="font-hand text-sm text-stone-400 mt-1.5">
-                            노란 꽃다발처럼 환하게 웃던 날
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 사진이 2장 이상일 때만 표시되는 슬라이드 버튼 -->
-                <div id="galleryNav" class="hidden flex items-center justify-center gap-4 mt-5">
-                    <button id="prevPhoto" class="w-9 h-9 rounded-full bg-white border border-yellow-200 shadow-sm flex items-center justify-center text-stone-600 hover:bg-yellow-50 active:scale-95">
-                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
-                    </button>
-                    <span id="photoCounter" class="font-hand text-lg text-stone-500 font-bold">1 / 1</span>
-                    <button id="nextPhoto" class="w-9 h-9 rounded-full bg-white border border-yellow-200 shadow-sm flex items-center justify-center text-stone-600 hover:bg-yellow-50 active:scale-95">
-                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. 메인 이벤트 버튼 -->
-        <section class="w-full flex flex-col items-center mb-14">
-            <button id="celebrateBtn"
-                class="btn-birthday w-full max-w-[290px] py-4 px-8 rounded-full bg-gradient-to-r from-rose-300 via-pink-300 to-yellow-200 text-stone-800 font-hand text-2xl font-bold border-2 border-white shadow-lg flex items-center justify-center gap-2 cursor-pointer">
-                <span>클릭해주세요!!</span>
-                <span class="text-2xl">🎉</span>
-            </button>
-            <p class="text-xs text-stone-400 mt-3 font-hand text-base">
-                (누르면 깜짝 선물이 열려요! 💌)
-            </p>
-        </section>
-
-        <!-- [추가 기능 1] 촛불 끄기 미니 이벤트 -->
-        <section class="w-full bg-white/85 backdrop-blur-sm border-2 border-dashed border-yellow-200 rounded-3xl p-6 mb-10 shadow-sm text-center relative">
-            <div class="masking-tape tape-pink -top-3.5 left-8 -rotate-3 w-20 h-6"></div>
-            <h2 class="font-hand text-2xl font-bold text-stone-700 mb-1">
-                소원을 빌고 촛불을 꺼줘! 🎂
-            </h2>
-            <p class="text-xs text-stone-500 mb-6">
-                불꽃을 톡! 터치하면 소원이 이루어질 거야
-            </p>
-
-            <!-- 귀여운 CSS 생일 케이크 -->
-            <div class="flex flex-col items-center justify-center my-4 select-none">
-                <!-- 촛불 -->
-                <button id="candleBtn" aria-label="촛불 끄기" class="relative flex flex-col items-center cursor-pointer group focus:outline-none">
-                    <!-- 연기 -->
-                    <div id="smoke1" class="smoke"></div>
-                    <div id="smoke2" class="smoke" style="animation-delay: 0.2s;"></div>
-                    <!-- 불꽃 -->
-                    <div id="candleFlame" class="flame mb-1"></div>
-                    <!-- 심지 -->
-                    <div class="w-1 h-2 bg-stone-700 rounded-full"></div>
-                    <!-- 초 기둥 -->
-                    <div class="w-4 h-12 bg-gradient-to-b from-pink-200 via-yellow-100 to-pink-300 rounded-t-sm border border-pink-300/60 shadow-inner relative overflow-hidden">
-                        <div class="w-full h-2 bg-white/50 -rotate-12 mt-2"></div>
-                        <div class="w-full h-2 bg-white/50 -rotate-12 mt-3"></div>
-                    </div>
-                </button>
-
-                <!-- 케이크 상단 크림 -->
-                <div class="w-36 h-10 bg-white rounded-t-2xl border-t-2 border-x-2 border-yellow-100 shadow-sm relative z-10 flex items-center justify-around px-2">
-                    <span class="text-sm -mt-4">🍓</span>
-                    <span class="text-sm -mt-5">💛</span>
-                    <span class="text-sm -mt-4">🍓</span>
-                </div>
-                <!-- 크림 흘러내림 효과 -->
-                <div class="w-36 h-4 bg-white rounded-b-xl -mt-2 z-10 flex justify-between px-2">
-                    <div class="w-5 h-5 bg-white rounded-full"></div>
-                    <div class="w-6 h-6 bg-white rounded-full"></div>
-                    <div class="w-5 h-5 bg-white rounded-full"></div>
-                    <div class="w-6 h-5 bg-white rounded-full"></div>
-                </div>
-                <!-- 케이크 시트 -->
-                <div class="w-40 h-14 bg-gradient-to-b from-amber-100 to-yellow-200 rounded-b-xl -mt-3 shadow-inner flex items-center justify-center border-b-4 border-amber-200">
-                    <div class="w-full h-2 bg-rose-200/80"></div>
-                </div>
-                <!-- 케이크 접시 -->
-                <div class="w-52 h-3 bg-stone-200 rounded-full shadow-md mt-0.5"></div>
-            </div>
-
-            <div id="wishMessage" class="mt-4 min-h-[28px] font-hand text-xl font-bold text-rose-500 transition-all duration-300">
-                <!-- 촛불 끄면 메시지 표시 -->
-            </div>
-            <button id="relightBtn" class="hidden mt-2 text-xs text-stone-400 underline font-hand text-base hover:text-amber-600 cursor-pointer">
-                촛불 다시 켜기 🔥
-            </button>
-        </section>
-
-        <!-- [추가 기능 2] '생일 소원 쿠폰' 랜덤 뽑기 -->
-        <section class="w-full bg-white/85 backdrop-blur-sm border-2 border-dashed border-pink-200 rounded-3xl p-6 mb-10 shadow-sm text-center relative">
-            <div class="masking-tape -top-3.5 right-8 rotate-3 w-20 h-6"></div>
-            <h2 class="font-hand text-2xl font-bold text-stone-700 mb-1">
-                생일 소원 쿠폰 뽑기 🎟️
-            </h2>
-            <p class="text-xs text-stone-500 mb-5">
-                버튼을 누를 때마다 랜덤 커플 쿠폰이 나와!
-            </p>
-
-            <!-- 쿠폰 결과 카드 -->
-            <div id="couponDisplay" class="min-h-[110px] flex items-center justify-center mb-4">
-                <div class="w-full py-6 px-4 rounded-2xl border-2 border-dashed border-stone-200 bg-stone-50/70 text-stone-400 font-hand text-lg">
-                    어떤 쿠폰이 나올까? 두근두근 ✨
-                </div>
-            </div>
-
-            <button id="drawCouponBtn"
-                class="w-full py-3 px-6 rounded-2xl bg-yellow-200 hover:bg-yellow-300 text-amber-900 font-hand text-xl font-bold shadow-sm transition active:scale-95 cursor-pointer flex items-center justify-center gap-2">
-                <span>쿠폰 뽑기!</span>
-                <span>🎁</span>
-            </button>
-        </section>
-
-        <!-- [추가 기능 4] 하단 "좋아하는 이유 3가지" 포스트잇 카드 -->
-        <section class="w-full mb-8">
-            <div class="text-center mb-5">
-                <h2 class="font-hand text-2xl font-bold text-stone-700">
-                    내가 너를 좋아하는 이유 3가지 💌
-                </h2>
-                <p class="text-xs text-stone-500 mt-1">
-                    메모지를 하나씩 콕! 눌러서 뒤집어 봐
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <!-- 포스트잇 1 -->
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front bg-yellow-100 border border-yellow-200 p-4 flex flex-col items-center justify-center -rotate-2">
-                            <span class="text-3xl mb-1">🌼</span>
-                            <span class="font-hand text-xl font-bold text-amber-800">첫 번째</span>
-                            <span class="text-[11px] text-amber-700/70 mt-1">눌러서 확인하기</span>
-                        </div>
-                        <div class="flip-card-back bg-yellow-200 border border-yellow-300 p-4 flex items-center justify-center text-center rotate-1">
-                            <p class="font-hand text-lg font-bold text-amber-900 leading-snug">
-                                환하게 웃을 때<br>세상에서 제일 예뻐서 💛
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 포스트잇 2 -->
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front bg-pink-100 border border-pink-200 p-4 flex flex-col items-center justify-center rotate-2">
-                            <span class="text-3xl mb-1">🌷</span>
-                            <span class="font-hand text-xl font-bold text-rose-800">두 번째</span>
-                            <span class="text-[11px] text-rose-700/70 mt-1">눌러서 확인하기</span>
-                        </div>
-                        <div class="flip-card-back bg-pink-200 border border-pink-300 p-4 flex items-center justify-center text-center -rotate-1">
-                            <p class="font-hand text-lg font-bold text-rose-900 leading-snug">
-                                함께 있는 모든 순간이<br>다 행복하고 따뜻해서 🥰
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 포스트잇 3 -->
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front bg-amber-100 border border-amber-200 p-4 flex flex-col items-center justify-center -rotate-1">
-                            <span class="text-3xl mb-1">✨</span>
-                            <span class="font-hand text-xl font-bold text-stone-700">세 번째</span>
-                            <span class="text-[11px] text-stone-500 mt-1">눌러서 확인하기</span>
-                        </div>
-                        <div class="flip-card-back bg-rose-100 border border-rose-200 p-4 flex items-center justify-center text-center rotate-1">
-                            <p class="font-hand text-lg font-bold text-stone-800 leading-snug">
-                                그냥 존재 자체로<br>나한테 큰 선물이라서 🎁
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 푸터 -->
-        <footer class="text-center text-stone-400 font-hand text-lg mt-6">
-            Made with lots of love 💛 Happy Birthday!
-        </footer>
-    </main>
-
-    <!-- 4. 축하 알림 팝업 (모달/노티 카드) -->
-    <div id="birthdayModal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-stone-900/40 backdrop-blur-xs">
-        <div class="modal-pop relative w-full max-w-sm bg-[#fffdf9] rounded-3xl p-7 shadow-2xl border-4 border-yellow-200 text-center">
-            <!-- 상단 마스킹 테이프 -->
-            <div class="masking-tape tape-coral -top-4 left-1/2 -translate-x-1/2 rotate-1 w-28 h-7"></div>
-
-            <!-- 닫기 버튼 -->
-            <button id="closeModalBtn" aria-label="팝업 닫기"
-                class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-500 transition cursor-pointer">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-
-            <div class="text-5xl mb-3 animate-bounce">🎉</div>
-
-            <!-- 강조 문구 -->
-            <h3 class="font-hand text-4xl font-bold text-rose-500 mb-4 tracking-wide">
-                생일축하해~~
-            </h3>
-
-            <!-- 따뜻한 편지 카드 -->
-            <div class="bg-yellow-50/90 border border-yellow-200 rounded-2xl p-5 mb-6 text-left shadow-inner">
-                <p class="font-hand text-xl text-stone-700 leading-relaxed whitespace-pre-line text-center">
-오늘 하루 세상에서 제일 행복하고
-예쁜 생일 보내자!
-늘 옆에서 고맙고 사랑해 💛</p>
-            </div>
-
-            <button id="confirmModalBtn"
-                class="w-full py-3 rounded-full bg-gradient-to-r from-yellow-200 to-pink-200 text-stone-800 font-hand text-xl font-bold shadow-sm hover:opacity-95 transition active:scale-95 cursor-pointer">
-                나도 고마워! 💛
-            </button>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">02. 눌러서 확인 💌</div>
+            <div class="flip-back">2년 동안 한결같이 내 편 들어주면서, 힘든 날에도 결국 내 하루를 괜찮게 만들어 주는 다정함</div>
+          </div>
         </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">03. 눌러서 확인 💌</div>
+            <div class="flip-back">거창한 데이트가 아니어도 그냥 같이 있는 시간 자체가 제일 편하고 설레는 유일한 사람이라는 점</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 축하 팝업 -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <h2>생일축하해~~ 🥳</h2>
+      <p>
+        채연아, 생일 진짜 축하해!<br />
+        어느덧 함께한 지 2년이 넘었는데,<br />
+        앞으로도 맛있는 거 많이 먹고 좋은 데 많이 다니자.<br />
+        오늘 하루는 세상에서 제일 행복한 사람으로 만들어줄게 💛
+      </p>
+      <button class="close-btn" id="closeModal">고마워! 닫기</button>
     </div>
+  </div>
 
-    <script>
-        // Lucide 아이콘 초기화
-        lucide.createIcons();
+  <script>
+    // 1. 폭죽 + 축하 팝업
+    const celebrateBtn = document.getElementById('celebrateBtn');
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
 
-        /* =========================================================
-           1. 사진 갤러리 데이터 (추후 사진을 추가할 때 여기만 추가하세요!)
-        ========================================================= */
-        const photos = [
-            {
-                src: '사진3.jpg',
-                caption: '우리의 소중한 순간 💛',
-                sub: '노란 꽃다발처럼 환하게 웃던 날'
-            }
-            // 예시:
-            // { src: '사진4.jpg', caption: '함께 웃던 날 ✨', sub: '2026년 추억' }
-        ];
+    celebrateBtn.addEventListener('click', () => {
+      confetti({
+        particleCount: 110,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ['#ffd95a', '#ff8fa3', '#fff3c4', '#a8e6cf']
+      });
+      modal.classList.add('open');
+    });
+    closeModal.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
 
-        let currentPhotoIndex = 0;
-        const photoImg = document.getElementById('photoImg');
-        const photoCaption = document.getElementById('photoCaption');
-        const photoSub = document.getElementById('photoSub');
-        const galleryNav = document.getElementById('galleryNav');
-        const photoCounter = document.getElementById('photoCounter');
+    // 2. 촛불 끄기
+    const cakeBtn = document.getElementById('cakeBtn');
+    const candleMsg = document.getElementById('candleMsg');
+    let candleBlown = false;
+    cakeBtn.addEventListener('click', () => {
+      if (!candleBlown) {
+        candleBlown = true;
+        cakeBtn.textContent = '🍰';
+        candleMsg.textContent = '소원 완료! 네가 바라는 거 다 이뤄질 거야 ✨';
+        confetti({ particleCount: 45, spread: 50, origin: { y: 0.55 } });
+      } else {
+        candleBlown = false;
+        cakeBtn.textContent = '🎂';
+        candleMsg.textContent = '후~ 불어보자 🕯️';
+      }
+    });
 
-        function renderPhoto(index) {
-            const item = photos[index];
-            photoImg.style.opacity = '0';
-            setTimeout(() => {
-                photoImg.src = item.src;
-                photoCaption.textContent = item.caption;
-                photoSub.textContent = item.sub;
-                photoCounter.textContent = `${index + 1} / ${photos.length}`;
-                photoImg.style.opacity = '1';
-            }, 150);
-        }
+    // 3. 랜덤 쿠폰 10종 중 3회 뽑기 & localStorage 저장
+    const ALL_COUPONS = [
+      '언제든지 달려와주기 쿠폰',
+      '양꼬치 사주기 쿠폰',
+      '임성수 노예 부리기 30분 이용권',
+      '잔소리 없이 하루 종일 예뻐해주기 쿠폰',
+      '먹고 싶은 디저트·야식 배달 쏴주기 쿠폰',
+      '집 앞까지 데리러 가기 & 데려다주기 쿠폰',
+      '사진 100장 예쁘게 나올 때까지 찍어주기 쿠폰',
+      '무조건 채연이 의견대로 데이트 코스 짜기 쿠폰',
+      '어깨·팔다리 15분 정성 마사지 이용권',
+      '싸워도 무조건 내가 먼저 사과하고 안아주기 쿠폰'
+    ];
+    const MAX_DRAWS = 3;
+    const STORAGE_KEY = 'chaeyeon_bday_coupons_v1';
 
-        if (photos.length > 1) {
-            galleryNav.classList.remove('hidden');
-            document.getElementById('prevPhoto').addEventListener('click', () => {
-                currentPhotoIndex = (currentPhotoIndex - 1 + photos.length) % photos.length;
-                renderPhoto(currentPhotoIndex);
-            });
-            document.getElementById('nextPhoto').addEventListener('click', () => {
-                currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
-                renderPhoto(currentPhotoIndex);
-            });
-        }
+    const drawCouponBtn = document.getElementById('drawCouponBtn');
+    const couponStatus = document.getElementById('couponStatus');
+    const couponList = document.getElementById('couponList');
 
-        /* =========================================================
-           2. 컨페티(폭죽) & 하트 애니메이션
-        ========================================================= */
-        const canvas = document.getElementById('confettiCanvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let animationId = null;
+    let drawnCoupons = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (Array.isArray(saved)) drawnCoupons = saved;
+    } catch (e) {
+      drawnCoupons = [];
+    }
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
+    function renderCoupons() {
+      const remaining = Math.max(0, MAX_DRAWS - drawnCoupons.length);
+      if (remaining > 0) {
+        couponStatus.textContent = `남은 기회: ${remaining} / ${MAX_DRAWS}`;
+        drawCouponBtn.disabled = false;
+        drawCouponBtn.textContent = `쿠폰 뽑기! (${remaining}번 남음) 🎲`;
+      } else {
+        couponStatus.textContent = '기회 소진! (0 / 3)';
+        drawCouponBtn.disabled = true;
+        drawCouponBtn.textContent = '기회 소진! 캡처해두기 📸';
+      }
 
-        const confettiColors = ['#fde047', '#fef08a', '#fbcfe8', '#fda4af', '#fb923c', '#ffffff', '#f9a8d4'];
+      if (drawnCoupons.length === 0) {
+        couponList.innerHTML = '<div class="coupon-empty">아직 뽑은 쿠폰이 없어! 버튼 눌러봐 :)</div>';
+        return;
+      }
 
-        function launchConfetti(count = 130) {
-            for (let i = 0; i < count; i++) {
-                const isLeft = Math.random() < 0.5;
-                particles.push({
-                    x: canvas.width * (0.2 + Math.random() * 0.6),
-                    y: canvas.height * 0.45,
-                    w: Math.random() * 10 + 6,
-                    h: Math.random() * 6 + 4,
-                    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
-                    vx: (Math.random() - 0.5) * 14,
-                    vy: (Math.random() * -14) - 4,
-                    gravity: 0.35,
-                    rotation: Math.random() * 360,
-                    rotationSpeed: (Math.random() - 0.5) * 12,
-                    opacity: 1,
-                    shape: Math.random() > 0.3 ? 'rect' : 'circle'
-                });
-            }
-            if (!animationId) updateConfetti();
-        }
+      couponList.innerHTML = drawnCoupons
+        .map(
+          (text, idx) => `
+          <div class="coupon-item">
+            <span class="coupon-num">${idx + 1}</span>
+            <span class="coupon-text">${text}</span>
+          </div>`
+        )
+        .join('');
+    }
 
-        function updateConfetti() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach((p, idx) => {
-                p.vy += p.gravity;
-                p.x += p.vx;
-                p.y += p.vy;
-                p.rotation += p.rotationSpeed;
-                if (p.y > canvas.height * 0.75) p.opacity -= 0.025;
+    drawCouponBtn.addEventListener('click', () => {
+      if (drawnCoupons.length >= MAX_DRAWS) return;
+      const available = ALL_COUPONS.filter((c) => !drawnCoupons.includes(c));
+      if (available.length === 0) return;
 
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate((p.rotation * Math.PI) / 180);
-                ctx.globalAlpha = Math.max(0, p.opacity);
-                ctx.fillStyle = p.color;
-                if (p.shape === 'rect') {
-                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                } else {
-                    ctx.beginPath();
-                    ctx.arc(0, 0, p.w / 2.2, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                ctx.restore();
+      const pick = available[Math.floor(Math.random() * available.length)];
+      drawnCoupons.push(pick);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(drawnCoupons));
+      renderCoupons();
 
-                if (p.opacity <= 0 || p.y > canvas.height + 20) {
-                    particles.splice(idx, 1);
-                }
-            });
+      confetti({
+        particleCount: 55,
+        spread: 60,
+        origin: { y: 0.7 },
+        colors: ['#ff8fa3', '#ffd95a', '#ffffff']
+      });
+    });
 
-            if (particles.length > 0) {
-                animationId = requestAnimationFrame(updateConfetti);
-            } else {
-                animationId = null;
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-            }
-        }
+    renderCoupons();
 
-        function spawnFloatingHearts(count = 14) {
-            const heartEmojis = ['💛', '💖', '💕', '🌸', '✨'];
-            for (let i = 0; i < count; i++) {
-                setTimeout(() => {
-                    const heart = document.createElement('div');
-                    heart.className = 'floating-heart text-2xl';
-                    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-                    heart.style.left = `${15 + Math.random() * 70}vw`;
-                    heart.style.bottom = `${10 + Math.random() * 25}vh`;
-                    document.body.appendChild(heart);
-                    setTimeout(() => heart.remove(), 2200);
-                }, i * 80);
-            }
-        }
+    // 4. 오르골 BGM (Web Audio API 생일 축하합니다 멜로디)
+    const bgmBtn = document.getElementById('bgmBtn');
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
 
-        /* =========================================================
-           3. 메인 버튼 클릭 & 축하 모달
-        ========================================================= */
-        const celebrateBtn = document.getElementById('celebrateBtn');
-        const birthdayModal = document.getElementById('birthdayModal');
-        const closeModalBtn = document.getElementById('closeModalBtn');
-        const confirmModalBtn = document.getElementById('confirmModalBtn');
+    const melody = [
+      [261.63, 0.3], [261.63, 0.2], [293.66, 0.5], [261.63, 0.5], [349.23, 0.5], [329.63, 1.0],
+      [261.63, 0.3], [261.63, 0.2], [293.66, 0.5], [261.63, 0.5], [392.00, 0.5], [349.23, 1.0],
+      [261.63, 0.3], [261.63, 0.2], [523.25, 0.5], [440.00, 0.5], [349.23, 0.5], [329.63, 0.5], [293.66, 0.8],
+      [466.16, 0.3], [466.16, 0.2], [440.00, 0.5], [349.23, 0.5], [392.00, 0.5], [349.23, 1.2]
+    ];
 
-        function openBirthdayModal() {
-            launchConfetti(140);
-            spawnFloatingHearts(16);
-            birthdayModal.classList.remove('hidden');
-            birthdayModal.classList.add('flex');
-        }
+    function playMelodyLoop(idx = 0) {
+      if (!isPlaying) return;
+      const [freq, dur] = melody[idx];
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+      melodyTimer = setTimeout(() => playMelodyLoop((idx + 1) % melody.length), dur * 900);
+    }
 
-        function closeBirthdayModal() {
-            birthdayModal.classList.add('hidden');
-            birthdayModal.classList.remove('flex');
-        }
-
-        celebrateBtn.addEventListener('click', openBirthdayModal);
-        closeModalBtn.addEventListener('click', closeBirthdayModal);
-        confirmModalBtn.addEventListener('click', () => {
-            launchConfetti(80);
-            closeBirthdayModal();
-        });
-        birthdayModal.addEventListener('click', (e) => {
-            if (e.target === birthdayModal) closeBirthdayModal();
-        });
-
-        /* =========================================================
-           4. 촛불 끄기 미니 이벤트
-        ========================================================= */
-        const candleBtn = document.getElementById('candleBtn');
-        const candleFlame = document.getElementById('candleFlame');
-        const smoke1 = document.getElementById('smoke1');
-        const smoke2 = document.getElementById('smoke2');
-        const wishMessage = document.getElementById('wishMessage');
-        const relightBtn = document.getElementById('relightBtn');
-        let isCandleLit = true;
-
-        candleBtn.addEventListener('click', () => {
-            if (!isCandleLit) return;
-            isCandleLit = false;
-            candleFlame.classList.add('out');
-            smoke1.classList.add('rising');
-            smoke2.classList.add('rising');
-            wishMessage.textContent = '소원 꼭 이루어질 거야! ✨';
-            relightBtn.classList.remove('hidden');
-            launchConfetti(70);
-        });
-
-        relightBtn.addEventListener('click', () => {
-            isCandleLit = true;
-            candleFlame.classList.remove('out');
-            smoke1.classList.remove('rising');
-            smoke2.classList.remove('rising');
-            void smoke1.offsetWidth; // 리플로우로 애니메이션 초기화
-            wishMessage.textContent = '';
-            relightBtn.classList.add('hidden');
-        });
-
-        /* =========================================================
-           5. 생일 소원 쿠폰 랜덤 뽑기
-        ========================================================= */
-        const coupons = [
-            { title: '원하는 메뉴 무조건 쏘기권', icon: '🍽️', desc: '오늘 저녁부터 디저트까지 풀코스!' },
-            { title: '하루 종일 공주님 대접권', icon: '👑', desc: '뭐든 말만 해, 다 들어줄게!' },
-            { title: '예쁜 카페 투어 프리패스', icon: '☕', desc: '인스타 감성 카페 도장 깨기!' },
-            { title: '사진 예쁘게 100장 찍어주기권', icon: '📸', desc: '인생샷 건질 때까지 무한 셔터!' },
-            { title: '무조건 내 편 들어주기권', icon: '💕', desc: '언제 어디서나 100% 너의 편!' }
-        ];
-
-        const drawCouponBtn = document.getElementById('drawCouponBtn');
-        const couponDisplay = document.getElementById('couponDisplay');
-        let lastCouponIdx = -1;
-
-        drawCouponBtn.addEventListener('click', () => {
-            let idx;
-            do {
-                idx = Math.floor(Math.random() * coupons.length);
-            } while (idx === lastCouponIdx && coupons.length > 1);
-            lastCouponIdx = idx;
-
-            const c = coupons[idx];
-            couponDisplay.innerHTML = `
-                <div class="ticket-appear w-full bg-gradient-to-br from-yellow-50 to-pink-50 border-2 border-yellow-300 rounded-2xl p-4 shadow-md relative overflow-hidden">
-                    <div class="text-xs font-hand font-bold text-amber-600 tracking-widest mb-1">★ BIRTHDAY COUPON ★</div>
-                    <div class="text-3xl my-1">${c.icon}</div>
-                    <div class="font-hand text-2xl font-bold text-stone-800">${c.title}</div>
-                    <div class="text-xs text-stone-500 mt-1">${c.desc}</div>
-                </div>
-            `;
-            spawnFloatingHearts(6);
-        });
-
-        /* =========================================================
-           6. 배경음악(BGM) - Web Audio API 오르골 '생일 축하합니다'
-        ========================================================= */
-        let audioCtx = null;
-        let isPlaying = false;
-        let bgmTimer = null;
-
-        const bgmToggle = document.getElementById('bgmToggle');
-        const bgmIcon = document.getElementById('bgmIcon');
-        const bgmLabel = document.getElementById('bgmLabel');
-
-        // 주파수 매핑 (C5 ~ C6 오르골 음역대)
-        const notes = {
-            G4: 392.00, A4: 440.00, B4: 493.88,
-            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, R: 0
-        };
-
-        // 생일 축하 노래 멜로디 [음정, 박자(초)]
-        const melody = [
-            ['G4', 0.3], ['G4', 0.2], ['A4', 0.5], ['G4', 0.5], ['C5', 0.5], ['B4', 0.9],
-            ['G4', 0.3], ['G4', 0.2], ['A4', 0.5], ['G4', 0.5], ['D5', 0.5], ['C5', 0.9],
-            ['G4', 0.3], ['G4', 0.2], ['G5', 0.5], ['E5', 0.5], ['C5', 0.5], ['B4', 0.5], ['A4', 0.7],
-            ['F5', 0.3], ['F5', 0.2], ['E5', 0.5], ['C5', 0.5], ['D5', 0.5], ['C5', 1.2],
-            ['R', 0.6]
-        ];
-
-        function playMusicBoxNote(freq, startTime, duration) {
-            if (!audioCtx || freq === 0) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, startTime);
-
-            // 오르골 특유의 맑고 짧은 어택 + 부드러운 잔향
-            gain.gain.setValueAtTime(0.001, startTime);
-            gain.gain.linearRampToValueAtTime(0.14, startTime + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration + 0.6);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start(startTime);
-            osc.stop(startTime + duration + 0.65);
-        }
-
-        function scheduleMelody() {
-            if (!isPlaying || !audioCtx) return;
-            let cursor = audioCtx.currentTime + 0.1;
-            let totalDuration = 0;
-
-            melody.forEach(([note, dur]) => {
-                playMusicBoxNote(notes[note], cursor, dur);
-                cursor += dur;
-                totalDuration += dur;
-            });
-
-            bgmTimer = setTimeout(scheduleMelody, totalDuration * 1000);
-        }
-
-        bgmToggle.addEventListener('click', () => {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-
-            isPlaying = !isPlaying;
-            if (isPlaying) {
-                bgmIcon.textContent = '🎶';
-                bgmLabel.textContent = '오르골 ON';
-                bgmToggle.classList.add('bg-yellow-100', 'border-yellow-400');
-                scheduleMelody();
-            } else {
-                bgmIcon.textContent = '🎵';
-                bgmLabel.textContent = '오르골 OFF';
-                bgmToggle.classList.remove('bg-yellow-100', 'border-yellow-400');
-                if (bgmTimer) clearTimeout(bgmTimer);
-            }
-        });
-    </script>
+    bgmBtn.addEventListener('click', () => {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        bgmBtn.textContent = '🎵 오르골 OFF';
+        playMelodyLoop(0);
+      } else {
+        bgmBtn.textContent = '🎵 오르골 ON';
+        clearTimeout(melodyTimer);
+      }
+    });
+  </script>
 </body>
 </html>
