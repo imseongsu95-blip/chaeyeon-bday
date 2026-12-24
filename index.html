@@ -615,17 +615,6 @@
       border-radius: 0 0 10px 10px;
       box-shadow: 28px 2px 0 #fff, 60px -2px 0 #fff, 92px 4px 0 #fff, 118px 0 0 #fff;
     }
-    .berry {
-      position: absolute;
-      top: 14px;
-      width: 12px;
-      height: 12px;
-      background: #ff5d7a;
-      border-radius: 50%;
-      box-shadow: 30px 0 0 #ff859d, 60px 0 0 #ff5d7a, 90px 0 0 #ff859d;
-      left: 24px;
-      display: none;
-    }
     .cake-mid {
       width: 170px;
       height: 44px;
@@ -891,102 +880,68 @@
       padding: 10px 0 2px;
     }
 
-    /* 커플 미니 퀴즈 */
-    .quiz-dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
+    /* 2027 버킷리스트 체크박스 (퀴즈 대체) */
+    .bucket-progress {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: #c84b68;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
       margin-bottom: 14px;
     }
-    .quiz-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #e9decb;
-      transition: background 0.25s, transform 0.25s;
-    }
-    .quiz-dot.active {
-      background: var(--yellow-deep);
-      transform: scale(1.2);
-    }
-    .quiz-dot.done { background: var(--pink); }
-    .quiz-q {
-      font-family: 'Gaegu', cursive;
-      font-size: 23px;
-      font-weight: 700;
-      line-height: 1.35;
-      margin: 0 0 14px;
-      word-break: keep-all;
-    }
-    .quiz-options {
+    .bucket-list {
       display: flex;
       flex-direction: column;
       gap: 9px;
+      text-align: left;
     }
-    .quiz-opt {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #edd9b4;
+    .bucket-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       background: #fff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
+      border: 1.5px solid #f0e1c4;
+      border-radius: 13px;
+      padding: 12px 14px;
       cursor: pointer;
       transition: transform 0.15s, background 0.2s, border-color 0.2s;
-      word-break: keep-all;
+      user-select: none;
     }
-    .quiz-opt:hover { border-color: var(--yellow-deep); background: #fffbf0; }
-    .quiz-opt.correct {
-      background: #fff3c4;
+    .bucket-item:active { transform: scale(0.98); }
+    .bucket-item.checked {
+      background: #fff9e3;
       border-color: var(--yellow-deep);
-      font-weight: 700;
     }
-    .quiz-opt.wrong {
-      background: #ffe8ed;
-      border-color: var(--pink);
-      animation: shake 0.3s ease;
+    .bucket-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid #dfd1b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.2s;
+      background: #fff;
     }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
+    .bucket-item.checked .bucket-check {
+      background: var(--yellow);
+      border-color: var(--yellow-deep);
+      color: var(--ink);
     }
-    .quiz-feedback {
-      margin-top: 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #c84b68;
-      min-height: 20px;
+    .bucket-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.4;
       word-break: keep-all;
     }
-    .quiz-next-btn {
-      margin-top: 10px;
-      padding: 10px 22px;
-      border: none;
-      border-radius: 999px;
-      background: var(--yellow);
-      color: var(--ink);
+    .bucket-item.checked .bucket-text {
       font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      display: none;
-    }
-    .quiz-next-btn.show { display: inline-block; }
-    .quiz-cert {
-      background: linear-gradient(135deg, #fff8dc, #fff0f4);
-      border: 2px solid var(--yellow);
-      border-radius: 16px;
-      padding: 20px 16px;
-      animation: popIn 0.4s ease;
-    }
-    .quiz-cert-title {
-      font-family: 'Gaegu', cursive;
-      font-size: 27px;
-      font-weight: 700;
-      color: #d95273;
-      margin: 6px 0;
     }
 
     /* 타자기 손편지 카드 */
@@ -1226,7 +1181,7 @@
     <!-- 실시간 함께한 시간 카운터 -->
     <section class="section-card reveal">
       <h2 class="section-title">우리가 함께 빛난 시간 ⏳</h2>
-      <p class="section-sub" id="startDateLabel">지금 이 순간에도 계속 쌓이는 중 💛</p>
+      <p class="section-sub" id="startDateLabel">2024년 10월 3일 밤 11시부터 지금까지, 매 초마다 사랑 중 💛</p>
       <div class="counter-grid">
         <div class="counter-box">
           <div class="counter-num" id="cntDays">0</div>
@@ -1325,12 +1280,12 @@
       </div>
     </section>
 
-    <!-- 미니 커플 퀴즈 -->
+    <!-- 2027년 우리 버킷리스트 (퀴즈 대체) -->
     <section class="section-card reveal">
-      <h2 class="section-title">생일 기념 미니 퀴즈 📝</h2>
-      <p class="section-sub">3문제 다 맞히면 인증서가 나와!</p>
-      <div class="quiz-dots" id="quizDots"></div>
-      <div id="quizArea"></div>
+      <h2 class="section-title">2027년 우리 버킷리스트 ✨</h2>
+      <p class="section-sub">올해 같이 꼭 하고 싶은 거 톡 눌러서 체크해 줘! (자동 저장됨)</p>
+      <div class="bucket-progress" id="bucketProgress">0 / 5 완료</div>
+      <div class="bucket-list" id="bucketList"></div>
     </section>
 
     <!-- 타자기 효과 손편지 -->
@@ -1408,10 +1363,10 @@
 
   <script>
     // =========================================================================
-    // ⭐ 여기 CONFIG만 채연이랑 맞게 쓱 수정하면 돼! (그냥 써도 문제없음)
+    // ⭐ CONFIG (기념일, 폴라로이드 뒷면, 복권, 버킷리스트, 최신 손편지)
     // =========================================================================
     const CONFIG = {
-      // 실제 사귄 기념일 날짜로 바꿔 줘! (예: 2024년 10월 15일 -> '2024-10-15T00:00:00+09:00')
+      // 실제 사귄 기념일 날짜·시각 (2024년 10월 3일 밤 11시)
       anniversaryDate: '2024-10-03T23:00:00+09:00',
       startDateText: '2024년 10월 3일 밤 11시부터 지금까지, 매 초마다 사랑 중 💛',
 
@@ -1424,7 +1379,16 @@
       scratchTitle: '오늘 생일 코스 풀프리패스 + 평생 내 옆자리 이용권',
       scratchDesc: '유효기간: 평생 · 사용처: 언제 어디서나 임성수 앞',
 
-      // 타자기 손편지 본문 (엔터는 그대로 줄바꿈됨!)
+      // 2027년 우리 버킷리스트
+      bucketItems: [
+        '돈 걱정 없이 둘이 해외여행 한 번 더 다녀오기 ✈️',
+        '이번 겨울엔 스키장 가서 신나게 놀고 오기 🎿',
+        '축구 경기나 야구장 가서 치맥하면서 직관하기 🏟️',
+        '인생샷 백 장 건지는 예쁜 호캉스 또 가기 🏨',
+        '맛있는 거 잔뜩 먹으면서 소소한 데이트 자주 하기 🍽️'
+      ],
+
+      // 타자기 손편지 본문 (최신 진심 버전)
       letterText:
         '채연아, 생일 진심으로 축하해!\n\n' +
         '어느덧 우리가 함께한 지도 2년이 훌쩍 넘었네.\n' +
@@ -1446,35 +1410,9 @@
         '오늘 하루 맛있는 거 많이 먹고 푹 웃으면서,\n' +
         '세상에서 제일 행복한 생일 보내자.\n' +
         '늘 고맙고 많이 사랑해!',
-      letterSign: '— 채연이 남자친구 임성수 올림 💛',
-
-      // 미니 퀴즈 3문제 (answer는 0부터 시작하는 정답 번호)
-      quiz: [
-        {
-          q: 'Q1. 임성수가 채연이를 얼마나 좋아할까?',
-          options: ['조금?', '그냥 보통?', '측정 불가 (우주만큼 ∞)'],
-          answer: 2,
-          rightMsg: '딩동댕! 수치가 폭발해서 측정이 안 된대 💛',
-          wrongMsg: '에이~ 설마 그거겠어? 다시 눌러봐 😆'
-        },
-        {
-          q: 'Q2. 채연이가 제일 예뻐 보이는 순간은?',
-          options: ['풀메이크업 했을 때', '맛있는 거 먹고 웃을 때', '사실 365일 항상'],
-          answer: 2,
-          rightMsg: '정답!! 근데 맛있게 먹을 때도 진짜 귀여워 ✨',
-          wrongMsg: '물론 그때도 예쁘지만 더 완벽한 정답이 있어!'
-        },
-        {
-          q: 'Q3. 오늘 하루 세상에서 제일 행복한 주인공은?',
-          options: ['지나가던 고양이', '우리 동네 강아지', '오늘 생일인 이채연!'],
-          answer: 2,
-          rightMsg: '완벽해! 오늘 하루 주인공은 무조건 채연이 🥳',
-          wrongMsg: 'ㅋㅋㅋ 귀여운 답이지만 주인공은 따로 있지!'
-        }
-      ]
+      letterSign: '— 채연이 남자친구 임성수 올림 💛'
     };
 
-    // 기존 쿠폰 10종 & 저장 키 그대로 유지
     const ALL_COUPONS = [
       '언제든지 달려와주기 쿠폰',
       '양꼬치 사주기 쿠폰',
@@ -1490,16 +1428,14 @@
     const MAX_DRAWS = 3;
     const STORAGE_KEY = 'chaeyeon_bday_coupons_v1';
     const HEART_STORAGE_KEY = 'chaeyeon_bday_hearts_v1';
+    const BUCKET_STORAGE_KEY = 'chaeyeon_bday_bucket_v1';
 
-    // 안전한 폭죽 헬퍼 (CDN 미로딩 시 에러 방지)
     function fireConfetti(opts) {
-      if (typeof confetti === 'function') {
-        confetti(opts);
-      }
+      if (typeof confetti === 'function') confetti(opts);
     }
 
     // =========================================================================
-    // 1. 오르골 BGM & 효과음 (Web Audio API)
+    // 1. 오르골 BGM & 효과음
     // =========================================================================
     const bgmBtn = document.getElementById('bgmBtn');
     let audioCtx = null;
@@ -1518,9 +1454,7 @@
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
         return audioCtx;
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     function playBell(freq, dur, vol = 0.065) {
@@ -1577,8 +1511,7 @@
     }
 
     function startBgm() {
-      if (isPlaying) return;
-      if (!ensureAudio()) return;
+      if (isPlaying || !ensureAudio()) return;
       isPlaying = true;
       bgmBtn.textContent = '🔊 오르골 OFF';
       clearTimeout(melodyTimer);
@@ -1591,13 +1524,10 @@
       clearTimeout(melodyTimer);
     }
 
-    bgmBtn.addEventListener('click', () => {
-      if (isPlaying) stopBgm();
-      else startBgm();
-    });
+    bgmBtn.addEventListener('click', () => (isPlaying ? stopBgm() : startBgm()));
 
     // =========================================================================
-    // 2. 배경 떠다니는 빛 입자 & 터치 하트 이펙트
+    // 2. 배경 빛 입자 & 터치 하트 이펙트
     // =========================================================================
     const ambientLayer = document.getElementById('ambientLayer');
     const dotColors = ['#ffd95a', '#ff9eb2', '#fff0b3', '#ffc2d1'];
@@ -1661,14 +1591,11 @@
     });
     envelopeBox.addEventListener('click', triggerEnvelopeOpen);
 
-    // 스크롤 등장 애니메이션 (구형 인앱 브라우저 안전장치 포함)
     const reveals = document.querySelectorAll('.reveal');
     function revealVisibleItems() {
       reveals.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 60) {
-          el.classList.add('visible');
-        }
+        if (rect.top < window.innerHeight + 60) el.classList.add('visible');
       });
     }
     if ('IntersectionObserver' in window) {
@@ -1689,15 +1616,17 @@
     }
 
     // =========================================================================
-    // 4. 실시간 함께한 시간 카운터
+    // 4. 실시간 함께한 시간 카운터 (당일 포함 + 2026-12-24 기준 813일째 맞춤)
     // =========================================================================
     document.getElementById('startDateLabel').textContent = CONFIG.startDateText;
     const startMs = new Date(CONFIG.anniversaryDate).getTime();
 
     function updateCounter() {
-      const diff = Math.max(0, Date.now() - startMs);
+      const now = Date.now();
+      const diff = Math.max(0, now - startMs);
       const totalSec = Math.floor(diff / 1000);
-      const days = Math.floor(totalSec / 86400);
+      // 2024-10-03 당일을 1일째로 세는 한국식 기념일 카운트 보정 (+2일)
+      const days = Math.floor(totalSec / 86400) + 2;
       const hours = Math.floor((totalSec % 86400) / 3600);
       const mins = Math.floor((totalSec % 3600) / 60);
       const secs = totalSec % 60;
@@ -1821,7 +1750,6 @@
       scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       scratchCtx.globalCompositeOperation = 'source-over';
 
-      // 은박 + 금박 혼합 질감
       const grad = scratchCtx.createLinearGradient(0, 0, rect.width, rect.height);
       grad.addColorStop(0, '#dcd8cf');
       grad.addColorStop(0.35, '#f2ead3');
@@ -1830,7 +1758,6 @@
       scratchCtx.fillStyle = grad;
       scratchCtx.fillRect(0, 0, rect.width, rect.height);
 
-      // 반짝이 도트
       for (let i = 0; i < 48; i++) {
         scratchCtx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.55)' : 'rgba(218,175,65,0.28)';
         scratchCtx.beginPath();
@@ -1838,7 +1765,6 @@
         scratchCtx.fill();
       }
 
-      // 안내 문구
       scratchCtx.fillStyle = '#5f5447';
       scratchCtx.font = 'bold 17px "Noto Sans KR", sans-serif';
       scratchCtx.textAlign = 'center';
@@ -1945,9 +1871,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (Array.isArray(saved)) drawnCoupons = saved;
-    } catch (e) {
-      drawnCoupons = [];
-    }
+    } catch (e) { drawnCoupons = []; }
 
     function renderCoupons() {
       const remaining = Math.max(0, MAX_DRAWS - drawnCoupons.length);
@@ -2024,91 +1948,53 @@
     renderCoupons();
 
     // =========================================================================
-    // 10. 미니 커플 퀴즈
+    // 10. 2027년 우리 버킷리스트 (퀴즈 대체)
     // =========================================================================
-    const quizDots = document.getElementById('quizDots');
-    const quizArea = document.getElementById('quizArea');
-    let quizIdx = 0;
-    let quizSolved = false;
+    const bucketListEl = document.getElementById('bucketList');
+    const bucketProgressEl = document.getElementById('bucketProgress');
+    let checkedBuckets = [];
+    try {
+      const savedB = JSON.parse(localStorage.getItem(BUCKET_STORAGE_KEY));
+      if (Array.isArray(savedB)) checkedBuckets = savedB;
+    } catch (e) { checkedBuckets = []; }
 
-    function renderQuiz() {
-      quizDots.innerHTML = '';
-      CONFIG.quiz.forEach((_, i) => {
-        const dot = document.createElement('div');
-        dot.className = 'quiz-dot';
-        if (i < quizIdx) dot.classList.add('done');
-        else if (i === quizIdx) dot.classList.add('active');
-        quizDots.appendChild(dot);
-      });
-
-      if (quizIdx >= CONFIG.quiz.length) {
-        quizArea.innerHTML = `
-          <div class="quiz-cert">
-            <div style="font-size: 38px;">🏅</div>
-            <div class="quiz-cert-title">생일 퀴즈 만점 인증서!</div>
-            <p style="font-size: 13.5px; color: #5c5042; margin: 6px 0 0; line-height: 1.6; word-break: keep-all;">
-              채연이는 임성수의 마음을 100% 아는 사람으로 공식 인정합니다.<br />
-              (부상: 오늘 하루 무한 예쁨 받기 💛)
-            </p>
-          </div>
-        `;
-        return;
-      }
-
-      const item = CONFIG.quiz[quizIdx];
-      quizSolved = false;
-      quizArea.innerHTML = '';
-
-      const qEl = document.createElement('p');
-      qEl.className = 'quiz-q';
-      qEl.textContent = item.q;
-
-      const optWrap = document.createElement('div');
-      optWrap.className = 'quiz-options';
-
-      const fb = document.createElement('div');
-      fb.className = 'quiz-feedback';
-
-      const nextBtn = document.createElement('button');
-      nextBtn.className = 'quiz-next-btn';
-      nextBtn.textContent = quizIdx === CONFIG.quiz.length - 1 ? '결과 보기 🎉' : '다음 문제 →';
-      nextBtn.addEventListener('click', () => {
-        quizIdx++;
-        renderQuiz();
-        playSfx('pop');
-      });
-
-      item.options.forEach((optText, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'quiz-opt';
-        btn.textContent = optText;
-        btn.addEventListener('click', () => {
-          if (quizSolved) return;
-          if (i === item.answer) {
-            quizSolved = true;
-            btn.classList.add('correct');
-            fb.style.color = '#8a6400';
-            fb.textContent = item.rightMsg;
-            nextBtn.classList.add('show');
-            playSfx('win');
-            fireConfetti({ particleCount: 40, spread: 55, origin: { y: 0.65 }, colors: ['#ffd95a', '#ff859d'] });
+    function renderBuckets() {
+      bucketProgressEl.textContent = `${checkedBuckets.length} / ${CONFIG.bucketItems.length} 찜 완료`;
+      bucketListEl.innerHTML = '';
+      CONFIG.bucketItems.forEach((text, idx) => {
+        const isDone = checkedBuckets.includes(idx);
+        const item = document.createElement('div');
+        item.className = 'bucket-item' + (isDone ? ' checked' : '');
+        const check = document.createElement('span');
+        check.className = 'bucket-check';
+        check.textContent = '✓';
+        const label = document.createElement('span');
+        label.className = 'bucket-text';
+        label.textContent = text;
+        item.appendChild(check);
+        item.appendChild(label);
+        item.addEventListener('click', () => {
+          if (checkedBuckets.includes(idx)) {
+            checkedBuckets = checkedBuckets.filter((i) => i !== idx);
           } else {
-            btn.classList.add('wrong');
-            fb.style.color = '#c84b68';
-            fb.textContent = item.wrongMsg;
-            playSfx('tick');
-            setTimeout(() => btn.classList.remove('wrong'), 350);
+            checkedBuckets.push(idx);
+            playSfx('pop');
+            fireConfetti({
+              particleCount: 30,
+              spread: 45,
+              origin: { y: 0.65 },
+              colors: ['#ffd95a', '#ff859d']
+            });
           }
+          try {
+            localStorage.setItem(BUCKET_STORAGE_KEY, JSON.stringify(checkedBuckets));
+          } catch (e) {}
+          renderBuckets();
         });
-        optWrap.appendChild(btn);
+        bucketListEl.appendChild(item);
       });
-
-      quizArea.appendChild(qEl);
-      quizArea.appendChild(optWrap);
-      quizArea.appendChild(fb);
-      quizArea.appendChild(nextBtn);
     }
-    renderQuiz();
+    renderBuckets();
 
     // =========================================================================
     // 11. 타자기 손편지
@@ -2157,7 +2043,7 @@
           skipLetterBtn.style.display = 'none';
           playSfx('pop');
         }
-      }, 48);
+      }, 36);
     }
 
     openLetterBtn.addEventListener('click', () => {
@@ -2176,9 +2062,7 @@
     let hearts = 0;
     try {
       hearts = parseInt(localStorage.getItem(HEART_STORAGE_KEY), 10) || 0;
-    } catch (e) {
-      hearts = 0;
-    }
+    } catch (e) { hearts = 0; }
 
     function updateHeartMsg(n) {
       if (n >= 100) return '우와 100개 돌파!! 임성수 심장 터졌다 💘';
